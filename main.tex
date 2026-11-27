@@ -580,9 +580,9 @@ that either both part sizes tend to infinity or the smaller part has fixed size.
 
 \begin{lemma}\label{lem:lower-unbounded}
 Let \(G\) be a graph in a sequence with \(m=e(G)\to\infty\),
-\(\lambda(G)>\rho\), and
-\(\Cyc(C_{2t+1},G)=O(m^t)\).  If both bipartition classes of the
-complete bipartite approximation \(K_{X,Z}\) tend to infinity, then
+\(\lambda(G)>\rho\), and \(\Cyc(C_{2t+1},G)=O(m^t)\).
+Suppose there are disjoint sets \(X,Z\subseteq V(G)\) such that
+\(\dist(G,K_{X,Z})=o(m)\) and \(\min\{|X|,|Z|\}\to\infty\). Then
 \[
   \Cyc(C_{2t+1},G)
   \ge
@@ -631,11 +631,14 @@ removing repeated-vertex walks and dividing by \(2(2t+1)\) gives
 
 
 The bound in Lemma~\ref{lem:lower-unbounded} exceeds the required lower
-bound asymptotically.  Indeed, \((t-2)!\le t^{t-2}\) gives
+bound asymptotically. Since \((t-2)!\le t^{t-2}\),
 \[
-  \Cminus\le\frac{t^2(t-1)!}{2(t+1)^t}<\frac{t-1}{2}.
+  \frac{t^2(t-1)!}{2(t+1)^t}
+  \le \frac{t-1}{2}\left(\frac{t}{t+1}\right)^t
+  <\frac{t-1}{2}.
 \]
-Thus the unbounded regime is excluded: the spectral moment bound already
+The left-hand side equals \(\Ceven\) when \(t\) is even and is greater
+than \(\Cminus\) when \(t\) is odd. Thus the unbounded regime is excluded: the spectral moment bound already
 exceeds the assumed upper bound on the number of \((2t+1)\)-cycles.
 Hence a counterexample, if it exists, must fall into the remaining regime
 where one bipartition class is bounded.
@@ -643,9 +646,9 @@ where one bipartition class is bounded.
 
 \begin{proposition}\label{prop:lower-bounded}
 Let \(G\) be a graph in a sequence with \(m=e(G)\to\infty\),
-\(\lambda(G)>\rho\), and
-\(\Cyc(C_{2t+1},G)=O(m^t)\).  Suppose that, in the complete bipartite
-approximation \(K_{X,Z}\), the smaller part \(X\) has fixed size \(k\).
+\(\lambda(G)>\rho\), and \(\Cyc(C_{2t+1},G)=O(m^t)\).
+Suppose there are disjoint sets \(X,Z\subseteq V(G)\) such that
+\(\dist(G,K_{X,Z})=o(m)\) and the smaller part \(X\) has fixed size \(k\).
 Then \(k\ge t+1\), and
 \begin{equation}
   \frac{\Cyc(C_{2t+1},G)}{m^t}
@@ -816,9 +819,10 @@ bound
   \quad (t\ \text{even}).
   \label{eq:global-lower}\tag{5.2}
 \end{equation}
-Indeed, the unbounded regime produces a bound larger than \(\Cminus\),
-while the bounded regime produces \eqref{eq:lower-bounded}, which is at least
-\(\Cminus-o(1)\) for odd \(t\) and at least \(\Ceven-o(1)\) for even \(t\).
+The asymptotic lower bound in Lemma~\ref{lem:lower-unbounded} exceeds
+\(\Ceven\) for even \(t\) and \(\Cminus\) for odd \(t\).
+Proposition~\ref{prop:lower-bounded} gives the lower bound in
+\eqref{eq:global-lower} when one part has fixed size.
 
 We now distinguish the two parities of \(t\).
 
@@ -910,8 +914,9 @@ the bound \(a\ge t-1\) in the proof of Proposition~\ref{prop:lower-bounded}
 gives \(2s\ge t^2-1\). For even \(t\), integrality gives \(2s\ge t^2\).  For odd \(t\), the
 critical core can have either \((t^2-1)/2\) or \((t^2+1)/2\) edges,
 depending on the arithmetic of \(m\).  The \(\Cminus\)-construction uses
-the smaller core and is spectrally admissible on the progressions in Proposition~prop:upper-subseq, while the \(\Cplus\)-construction uses the larger core and is
-admissible for all large \(m\).  For even \(t\), the two core edge counts agree
+the smaller core and is spectrally admissible on the progression in
+Proposition~\ref{prop:upper-subseq}. The \(\Cplus\)-construction uses the
+larger core and is admissible for all large \(m\).  For even \(t\), the two core edge counts agree
 and the limit exists.
 \end{remark}
 
