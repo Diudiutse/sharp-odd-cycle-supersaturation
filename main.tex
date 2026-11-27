@@ -1,0 +1,930 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{extarrows}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{microtype}
+\allowdisplaybreaks[4]
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Common notation
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\defect}{\operatorname{def}}
+\newcommand{\Cyc}{\mathcal{N}}
+\newcommand{\Fall}{F_t}
+\newcommand{\Cminus}{C_-}
+\newcommand{\Cplus}{C_+}
+\newcommand{\Ceven}{C}
+
+\title{Sharp Odd-Cycle Supersaturation above the Exact Split-Graph Threshold}
+
+\author{
+Dongxiu Cai\thanks{Email: \texttt{diudiutse@sjtu.edu.cn}}
+\and
+Jia Yang\thanks{Email: \texttt{yangjia2020@sjtu.edu.cn}}
+\and
+Xiao-Dong Zhang\thanks{Corresponding author. Email: \texttt{xiaodong@sjtu.edu.cn}}
+}
+
+\date{
+School of Mathematical Sciences, MOE-LSC, SHL-MAC,\\
+Shanghai Jiao Tong University, Shanghai 200240, P.R. China
+}
+
+
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(G\) be a finite simple graph with \(m\) edges and adjacency spectral
+radius \(\lambda(G)\), and let \(\Cyc(C_{2t+1},G)\) denote the number of
+unoriented copies of the odd cycle \(C_{2t+1}\) in \(G\).  Fix an integer
+\(t\ge 2\).  Write
+\[
+  m=\binom{t}{2}+tq+r,\qquad 0\le r<t,
+\]
+and let \(S_{t,m}\) be the split graph consisting of
+\(K_t\vee I_q\) together with, when \(r>0\), one extra vertex adjacent to
+exactly \(r\) vertices of the clique.  It is known
+that for all sufficiently large \(m\), \(\lambda(S_{t,m})\) is the exact edge-spectral
+threshold for the appearance of \(C_{2t+1}\).  Define
+\[
+  \Fall(m)
+  :=
+  \min_{\substack{e(G)=m\\ \lambda(G)>\lambda(S_{t,m})}}
+  \frac{\Cyc(C_{2t+1},G)}{m^t}.
+\]
+
+We prove that, for every fixed \(t\ge 2\),
+\[
+  \lim_{m\to\infty}\Fall(m)=\Ceven:=\frac{t^2(t-1)!}{2(t+1)^t}
+  \qquad (t\ \text{even}),
+\]
+while for odd \(t\),
+\[
+  \liminf_{m\to\infty}\Fall(m)=\Cminus:=\frac{(t^2-1)(t-1)!}{2(t+1)^t},
+  \qquad
+  \limsup_{m\to\infty}\Fall(m)=\Cplus:=\frac{(t^2+1)(t-1)!}{2(t+1)^t}.
+\]
+
+In particular, every \(m\)-edge graph with
+\(\lambda(G)>\lambda(S_{t,m})\) contains at least
+\((\Cminus-o(1))m^t\) copies of \(C_{2t+1}\), and the constants are
+asymptotically best possible.  
+\end{abstract}
+\textbf{Keywords:} odd cycles; edge-spectral supersaturation; adjacency
+spectral radius; split-graph threshold; closed walks; spectral stability
+\section{Introduction}
+
+
+Supersaturation is a central theme in extremal graph theory.  Rather than
+asking only whether a forbidden subgraph must occur once an extremal
+threshold is exceeded, one asks how many copies are forced.  Classical
+supersaturation theory, developed by Erd\H{o}s and Simonovits and refined
+for many classes of color-critical graphs, provides sharp counting
+results for several important families.
+
+Spectral extremal graph theory offers a parallel and often more rigid
+version of this phenomenon.  Instead of measuring excess by the number of
+edges, one measures it by the adjacency spectral radius.  For a fixed
+graph \(H\), a basic spectral Tur\'an-type problem asks for
+\[
+  \max\{\lambda(G): e(G)=m,\ H\nsubseteq G\},
+\]
+where \(e(G)\) is the number of edges and \(\lambda(G)\) is the adjacency
+spectral radius.  Once this threshold is known, the natural
+supersaturation question is: if \(\lambda(G)\) strictly exceeds the
+threshold, how many copies of \(H\) are forced in \(G\)?  This is the
+edge-spectral supersaturation problem in the fixed-size setting, where
+the number of edges rather than the number of vertices is prescribed.
+
+The fixed-size spectral setting has a geometry different from the usual
+fixed-order setting.  Isolated vertices are irrelevant, and extremal
+graphs are frequently highly unbalanced split-type graphs rather than
+regular multipartite graphs.  Foundational work of Nikiforov
+\cite{Nikiforov} and of Bollob\'as--Nikiforov \cite{BollobasNikiforov}
+showed that spectral
+thresholds can force not only the existence but also quantitatively many
+copies of prescribed subgraphs.  More recent results have determined
+sharp counting constants for triangles \cite{NingZhai} and four-cycles
+\cite{LiLiuZhangCycles} (see also \cite{NingZhaiQuadrilaterals}), for even cycles and complete bipartite graphs
+\cite{LiLinLiuZhang}, and for color-critical graphs of chromatic number
+at least four \cite{FangLinZhai}.  In these regimes, the leading
+coefficient of the number of forced copies is now understood
+asymptotically.
+
+
+Odd cycles occupy a particularly delicate position.  They are among the
+most basic color-critical graphs, but their chromatic number is three,
+and the general sharp theory for higher-chromatic color-critical graphs
+\cite{FangLinZhai} does not extend directly to them.  The odd-cycle
+threshold has a different form: it is governed by a small non-bipartite
+core joined to a large independent set, rather than by a regular complete
+multipartite graph.
+
+Fix an integer \(t\ge 2\).  Write
+\[
+  m=\binom{t}{2}+tq+r,\qquad 0\le r<t.
+\]
+The extremal graph \(S_{t,m}\) consists of the join
+\[
+  K_t\vee I_q
+\]
+and, when \(r>0\), one additional vertex adjacent to exactly \(r\)
+vertices of the clique \(K_t\).  Thus \(S_{t,m}\) has \(m\) edges and a
+small clique core of order \(t\).  Adding a chord between two vertices at distance two on \(C_{2t+1}\)
+gives the theta graph \(\theta_{1,2,2t-1}\). Thus
+\cite[Corollary~1.13]{LiLiuZhangTuran} implies that, for all sufficiently large \(m\), every \(m\)-edge graph \(G\)
+with no copy of \(C_{2t+1}\) satisfies
+\[
+  \lambda(G)\le \lambda(S_{t,m}).
+\]
+Since every cycle in \(S_{t,m}\) uses at most \(t\) clique vertices and at most as many vertices outside the clique, \(\lambda(S_{t,m})\) is the exact edge-spectral threshold
+for the appearance of \(C_{2t+1}\).  The constant-order shift in this
+threshold, compared with the bipartite scale \(\sqrt m\), reflects the
+presence of the small non-bipartite clique core.
+
+The supersaturation problem asks for the sharp asymptotic minimum number
+of odd cycles forced by a strict spectral surplus.  For fixed \(t\ge 2\),
+define
+\[
+  \Fall(m)
+  :=
+  \min_{\substack{e(G)=m\\ \lambda(G)>\lambda(S_{t,m})}}
+  \frac{\Cyc(C_{2t+1},G)}{m^t}.
+\]
+Thus \(\Fall(m)m^t\) is the minimum number of odd cycles forced by a
+strict spectral surplus over the exact split-graph threshold.  Li, Lin, Liu and Zhang
+\cite[Section~6]{LiLinLiuZhang} asked for the asymptotic value of \(\Fall(m)\).
+Liu, Lou and Sun \cite[Theorem~1.1]{LiuLouSun} determined the sharp counting
+constant under the condition \(\lambda(G)>g_t(m)\), where
+\(g_t(m)=(t-1+\sqrt{4m-t^2+1})/2\). By \eqref{eq:rho-quadratic},
+\[
+  g_t(m)-\lambda(S_{t,m})
+  =\frac{r(t-r)}{2t\sqrt m}+O_t(m^{-1}).
+\]
+For odd \(t\), this correction changes the leading constant on certain residue classes.
+
+Our main result is  as follows.\nopagebreak[4]
+
+\begin{theorem}\label{thm:main}
+Fix an integer \(t\ge 2\).  If \(t\) is even, then
+\[
+  \lim_{m\to\infty}\Fall(m)
+  =
+  \Ceven
+  :=
+  \frac{t^2(t-1)!}{2(t+1)^t}.
+\]
+If \(t\) is odd, then
+\[
+  \liminf_{m\to\infty}\Fall(m)
+  =
+  \Cminus
+  :=
+  \frac{(t^2-1)(t-1)!}{2(t+1)^t},
+  \qquad
+  \limsup_{m\to\infty}\Fall(m)
+  =
+  \Cplus
+  :=
+  \frac{(t^2+1)(t-1)!}{2(t+1)^t}.
+\]
+
+\end{theorem}
+
+Thus, for even \(t\), the normalized minimum number of
+\((2t+1)\)-cycles has a genuine limit.  For odd \(t\), it oscillates
+between two explicit constants.  In both cases the constants are
+asymptotically best possible.
+
+The proof combines a fixed-vertex-set spectral comparison, a stability
+reduction to near-bipartite graphs following \cite{LiuLouSun}, explicit
+constructions for the upper bounds, and lower bounds in two regimes via
+either an odd spectral moment with the closed-walk estimate of
+\cite{LiuLouSun} or a defect analysis.  For odd \(t\), the \(\Cminus\)-construction
+is admissible on a suitable arithmetic progression, while the upper limit
+is reached along \(r=0\), where \(\lambda(S_{t,m})=g_t(m)\) and
+\cite[Theorem~1.1]{LiuLouSun} applies.
+
+The proof combines a spectral comparison for a fixed vertex set, a
+stability reduction to near-bipartite graphs following
+\cite{LiuLouSun}, explicit constructions for the upper bounds and, for
+odd \(t\), a subsequence approaching \(\Cminus\), and lower bounds in two
+regimes via an odd spectral moment together with a closed-walk estimate
+from \cite{LiuLouSun} or via a defect analysis.  For odd \(t\), the upper limit is attained along
+\(r=0\), where \(\lambda(S_{t,m})=g_t(m)\) and
+\cite[Theorem~1.1]{LiuLouSun} applies.
+
+The remainder of the paper is organized as follows.  Section~2 collects the preliminaries, including the exact threshold relation, the spectral comparison lemma, and the stability and closed-walk estimates.  Section~3 gives the constructions yielding the upper bounds and, for odd \(t\), the subsequence approaching \(\Cminus\).  Section~4 proves the lower bounds in the two regimes left by the stability reduction.  Section~5 combines the global bounds with the subsequence constructions to complete the proof of Theorem~\ref{thm:main}.
+
+\section{Preliminaries}
+
+\subsection{Notation}
+
+All graphs are finite and simple.  For a graph \(G\), write \(V(G)\),
+\(E(G)\), and \(e(G)\) for its vertex set, edge set, and number of edges.
+Let \(A_G\) be the adjacency matrix and \(\lambda(G)\) its spectral
+radius. Denote by \(\mathbf 1\) the all-one column vector of appropriate size and $I$ the identity matrix of appropriate size.  For disjoint sets \(X,Z\subseteq V(G)\), let \(K_{X,Z}\) be the
+complete bipartite graph with parts \(X\) and \(Z\), viewed on the full
+vertex set by adding isolated vertices if necessary.  For graphs \(G,H\)
+on a common vertex set, define
+\[
+  \dist(G,H):=|E(G)\triangle E(H)|.
+\]
+For \(X\subseteq V(G)\) and \(v\in V(G)\), write
+\[
+  N_X(v):=N_G(v)\cap X,
+  \qquad
+  d_X(v):=|N_X(v)|.
+\]
+We write \((n)_j=n(n-1)\cdots(n-j+1)\) for the number of ordered choices
+of \(j\) distinct elements from an \(n\)-element set.  The symbol \(\vee\)
+denotes the join, and \(I_q\) is the independent graph on \(q\) vertices.
+
+\subsection{Basic lemmas}
+Before stating the spectral comparison lemma, we fix some notation.
+Let \(G\) be a graph with \(m=e(G)\) edges, let \(X\subset V(G)\) be a
+fixed set of size \(k\ge 1\), and let \(Y\) consist of \(q\) vertices
+whose neighborhood is exactly \(X\).  Put \(H=G-Y\), write
+\(s=e(H[X])\), and let 
+\[
+a=\frac1k\sum_{x\in X}d_X(x)=\frac{2s}{k}
+\]
+be the average degree in \(G[X]\). Then the variance of the degrees in \(H[X]\) is
+\[
+\sigma^2
+=\frac1k\sum_{x\in X}\bigl(d_X(x)-a\bigr)^2
+.
+\]
+Define
+\[
+  D=\sum_{v\in V(H)\setminus X}d_X(v)(k-d_X(v))+k\,e(H-X).
+\]
+This quantity records the loss from edges of \(H\) outside \(H[X]\) in the spectral comparison.
+\begin{lemma}\label{lem:compare}
+With the notation above, suppose \(e(H)=o(m)\) and \(m\to\infty\).  
+\begin{enumerate}
+    \item [(i)]
+    Let
+\(\theta\) be a positive number with
+\[
+  \theta^2=m+b\theta-c+O(m^{-1/2}),\qquad \theta\sim\sqrt m,
+\]
+and bounded \(b,c\).  If \(\lambda(G)>\theta\), then
+\begin{equation}
+  0<
+  (a-b)\theta+a(a-b)+\sigma^2-s+c-\frac{D}{k}
+  +o(1+e(H)).
+  \label{eq:compare-ineq}\tag{2.1}
+\end{equation}
+   \item[(ii)]
+   If \(e(H)\) is bounded, then
+\begin{equation}
+  \lambda(G)^2
+  =
+  m+a\lambda(G)+\sigma^2-s-\frac{D}{k}+O(m^{-1/2}).
+  \label{eq:compare-exact}\tag{2.2}
+\end{equation}
+\end{enumerate}
+
+
+\end{lemma}
+
+\begin{proof}
+Let \(B=A_H\) and let \(\mathbf{u}\) have entry \(1/\sqrt k\) on \(X\) and zero
+elsewhere, with coordinates indexed by \(V(H)\).  In the order
+\(V(H),Y\), the adjacency matrix is
+\[
+  A_G=
+  \begin{pmatrix}
+    B & \sqrt k\,\mathbf{u}\mathbf 1_q^{\mathsf T}\\[1ex]
+    \sqrt k\,\mathbf 1_q \mathbf{u}^{\mathsf T} & 0
+  \end{pmatrix}.
+\]
+For \(\lambda=\lambda(G)\) we have \(\lambda\ge\sqrt{kq}\), since \(G\)
+contains \(K_{k,q}\).  As \(kq=m-e(H)\) and \(\|B\|\le \sqrt{2e(H)}\), where \(\|\cdot\|\) is the operator norm, we have \(\lambda>\|B\|\) for large \(m\).  Eliminating the \(Y\)
+coordinates from the eigenvector equation gives
+\[
+  (\lambda I-B)\mathbf{z}=\frac{kq}{\lambda}\mathbf{u}(\mathbf{u}^{\mathsf T}\mathbf{z}),
+\]
+where \(\mathbf{z}\) is the restriction of a Perron eigenvector to \(V(H)\).  If
+\(\mathbf{u}^{\mathsf T}\mathbf{z}=0\), invertibility forces \(\mathbf{z}=0\), and the eliminated
+coordinates are then zero as well.  Thus
+\[
+  \Phi(\lambda)=1,
+  \qquad
+  \Phi(x)=\frac{kq}{x}\mathbf{u}^{\mathsf T}(xI-B)^{-1}\mathbf{u}
+  \quad(x>\|B\|).
+\]
+In an orthonormal eigenbasis of \(B\), \(\Phi(x)\) is a positive weighted
+sum of terms \(1/[x(x-\beta)]\) for eigenvalues \(\beta\) of \(B\).  Each
+term is strictly decreasing for \(x>\|B\|\).
+
+The coefficients of the first two powers of \(B\) are
+\[
+  \mathbf{u}^{\mathsf T}B\mathbf{u}=a,
+  \qquad
+  \mathbf{u}^{\mathsf T}B^2\mathbf{u}
+  =
+  \frac1k\sum_{v\in V(H)}d_X(v)^2
+  =
+  a^2+\sigma^2+e(H)-s-\frac{D}{k}.
+\]
+The last line uses
+\(\sum_{v\notin X}d_X(v)=e(H)-s-e(H-X)\), with the sum over \(V(H)\).
+For \(x\sim\sqrt m\), the Neumann series gives
+\begin{equation}
+  x^2\Phi(x)
+  =
+  kq+\frac{kq}{x}a
+  +\frac{kq}{x^2}\Bigl(a^2+\sigma^2+e(H)-s-\frac{D}{k}\Bigr)
+  +O\!\left(\frac{e(H)^{3/2}}{\sqrt m}\right).
+  \label{eq:compare-neumann}\tag{2.3}
+\end{equation}
+The tail is at most \(kq(\|B\|/x)^3/(1-\|B\|/x)\). 
+\begin{enumerate}
+    \item [(i)]At \(x=\theta\),
+\[
+  \frac{kq}{\theta}=\theta-b+O\!\left(\frac{1+e(H)}{\sqrt m}\right),
+  \qquad
+  \frac{kq}{\theta^2}=1+O\!\left(m^{-1/2}+\frac{e(H)}{m}\right).
+\]
+Since \(\lambda>\theta\) implies \(\Phi(\theta)>1\), substitution in
+\eqref{eq:compare-neumann} gives \eqref{eq:compare-ineq}.
+    \item[(ii)]
+    For bounded \(e(H)\), the norm bound applied to the
+block matrix gives \(\sqrt{kq}\le\lambda\le\sqrt{kq}+\|B\|\).  Using
+\eqref{eq:compare-neumann} at \(x=\lambda\) first gives
+\(\lambda^2=kq+a\lambda+O(1)\).  Hence
+\(kq/\lambda=\lambda-a+O(m^{-1/2})\) and
+\(kq/\lambda^2=1+O(m^{-1/2})\).  Substituting in \eqref{eq:compare-neumann} gives \eqref{eq:compare-exact}.
+\end{enumerate}  
+\end{proof}
+For \(S_{t,m}\), take \(X\) to be its clique and \(Y\) to be the \(q\) vertices joined to the entire clique. Then
+\[
+s=\binom t2,\qquad a=t-1,\qquad \sigma^2=0,\qquad D=r(t-r).
+\]
+Set \(\rho:=\lambda(S_{t,m})\). Lemma~\ref{lem:compare}(ii) gives
+\begin{equation}
+    \rho^2
+=m+(t-1)\rho-\binom t2-r+\frac{r^2}{t}
++O_t(m^{-1/2}).
+\label{eq:rho-quadratic}\tag{2.4}
+\end{equation}
+
+For \(r=0\), this equation is exact: eliminating the two constant coordinates on the clique and the independent set gives
+\[
+\rho^2-(t-1)\rho=tq.
+\]
+
+
+
+
+
+\begin{lemma}[{\cite[Lemma~2.2]{LiuLouSun}}]
+\label{lem:stab}
+Let \(G\) run through a sequence with \(m=e(G)\to\infty\),
+\[
+  \lambda(G)\ge\sqrt{(1-o(1))m},
+  \qquad
+  \Cyc(C_{2t+1},G)=o(m^{t+1/2}).
+\]
+Then, after passing to a subsequence, there are disjoint sets
+\(X,Z\subseteq V(G)\) such that
+\[
+  \dist(G,K_{X,Z})=o(m).
+\]
+\end{lemma}
+
+\begin{lemma}[ {\cite[Lemma~3.7]{LiuLouSun}}]
+\label{lem:walks}
+Let \(G\) run through a sequence with \(m=e(G)\to\infty\) and
+\(\Cyc(C_{2t+1},G)=O(m^t)\).  If \(G\) has edit distance \(o(m)\) from
+\(K_{X,Z}\) and both part sizes tend to infinity, then the number of
+closed walks of length \(2t+1\) with a repeated vertex among the first
+\(2t+1\) positions is \(o(m^t)\).
+\end{lemma}
+
+
+
+
+\section{Upper bounds}
+
+\subsection{A general construction}
+
+\begin{lemma}\label{lem:counting}
+Let \(J\) be a fixed graph with \(k\ge t+1\) vertices and \(s\) edges.
+Then
+\begin{equation}
+  \Cyc(C_{2t+1},J \vee I_q)
+  =
+  s(k-2)_{t-1}(q)_t+O_{k,t}(q^{t-1}).
+  \label{eq:counting}\tag{3.1}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+
+Each copy of \(C_{2t+1}\) in \(J\vee I_q\) that uses exactly \(t\)
+vertices of \(I_q\) has exactly one edge in \(J\), while its other
+\(2t\) edges join \(J\) and \(I_q\).  To count these copies, fix an
+orientation of every edge of \(J\).  Choose an oriented edge \((u,v)\)
+of \(J\), an ordered \(t\)-tuple \((x_1,\dots,x_t)\) of distinct
+vertices of \(I_q\), and an ordered \((t-1)\)-tuple
+\((y_1,\dots,y_{t-1})\) of distinct vertices of \(J\setminus\{u,v\}\).
+Then
+\[
+  u,x_1,y_1,x_2,\dots,x_t,v,u
+\]
+is a copy of \(C_{2t+1}\), because \(u\) and \(v\) are adjacent in
+\(J\), each \(x_i\) is adjacent to every vertex of \(J\), and the
+\(y_j\)'s are vertices of \(J\).
+
+Conversely, every copy of \(C_{2t+1}\) using exactly \(t\) vertices of
+\(I_q\) determines uniquely the edge \(\{u,v\}\) of \(J\), its
+orientation, the ordered \(t\)-tuple of its \(I_q\)-vertices, and the
+ordered \((t-1)\)-tuple of its remaining \(J\)-vertices.  Hence the
+number of such copies is
+\[
+  s(k-2)_{t-1}(q)_t.
+\]
+Copies using fewer than \(t\) vertices of \(I_q\) contribute
+\(O_{k,t}(q^{t-1})\).
+\end{proof}
+
+\begin{proposition}\label{prop:upper-general}
+For every fixed \(t\ge 2\) and all sufficiently large \(m\),
+\begin{equation}
+  \Fall(m)
+  \le
+  \frac{\left(\left\lfloor (t^2-1)/2\right\rfloor+1\right)(t-1)!}
+       {(t+1)^t}
+  +O_t(m^{-1}).
+  \label{eq:upper-general}\tag{3.2}
+\end{equation}
+In particular,
+\[
+  \Fall(m)\le \Ceven+O_t(m^{-1})
+  \quad (t\ \text{even}),
+  \qquad
+  \Fall(m)\le \Cplus+O_t(m^{-1})
+  \quad (t\ \text{odd}).
+\]
+\end{proposition}
+
+\begin{proof}
+We use the construction of \cite[Proposition~2.6]{LiuLouSun}.
+Take \(k=t+1\) and choose \(J\) with
+\[
+  s=\left\lfloor\frac{t^2-1}{2}\right\rfloor+1
+\]
+edges.  For each sufficiently large \(m\) use
+\(q=\lfloor(m-s)/(t+1)\rfloor\) and fill the remaining edge count with
+disjoint edges on new vertices.  The unit vector constant \(1/\sqrt{2k}\)
+on \(J\) and \(1/\sqrt{2q}\) on \(I_q\), extended by zeros, has Rayleigh
+quotient
+\[
+  \sqrt{kq}+\frac{s}{k}
+  =
+  \sqrt m+\frac{s}{k}+O_t(m^{-1/2}).
+\]
+Since \(2s/k>t-1\) and \eqref{eq:rho-quadratic} gives
+\(\rho=\sqrt m+(t-1)/2+O_t(m^{-1/2})\), these graphs satisfy the strict
+spectral condition.  Lemma~\ref{lem:counting} then gives \eqref{eq:upper-general}.  For even
+\(t\), \(s=t^2/2\); for odd \(t\), \(s=(t^2+1)/2\).
+\end{proof}
+
+\subsection{A subsequence construction for odd \texorpdfstring{\(t\)}{t}}
+
+\begin{proposition}\label{prop:upper-subseq}
+Let \(t\) be odd.  There exists a sequence \(m_j\to\infty\) such that
+\begin{equation}
+  \Fall(m_j)\le \Cminus+o(1).
+  \label{eq:upper-subseq}\tag{3.3}
+\end{equation}
+Consequently,
+\[
+  \liminf_{m\to\infty}\Fall(m)\le \Cminus.
+\]
+\end{proposition}
+
+\begin{proof}
+From \(K_{t+1}\) delete \((t+1)/2\) edges incident with a single vertex.
+The resulting \(J\) has \(s=(t^2-1)/2\) and mean degree \(t-1\).  The
+deleted star has degree sequence consisting of \((t+1)/2\), then
+\((t+1)/2\) ones, then zeros.  Its mean degree is \(1\) and its variance
+is \((t-1)/4\), which is also the degree variance of \(J\).  Choose \(m\)
+on the arithmetic progression
+\[
+  m\equiv s\pmod{t+1},
+  \qquad
+  m-\binom{t}{2}\equiv\frac{t-1}{2}\pmod t.
+\]
+The moduli are coprime.  With \(q=(m-s)/(t+1)\), the graph
+\(G=J\vee I_q\) has exactly \(m\) edges.  Here \(D=0\), so subtracting
+\eqref{eq:rho-quadratic} from \eqref{eq:compare-exact} gives, with \(r=(t-1)/2\),
+\[
+\begin{aligned}
+  (\lambda(G)-\rho)(\lambda(G)+\rho-t+1)
+  &=
+  \frac{t-1}{4}-\left(s-\binom{t}{2}\right)+r-\frac{r^2}{t}
+  +O_t(m^{-1/2})\\
+  &=
+  \frac{t-1}{4t}+O_t(m^{-1/2}).
+\end{aligned}
+\]
+The factor \(\lambda(G)+\rho-t+1\) is asymptotic to \(2\sqrt m\), so
+\(\lambda(G)>\rho\) for all sufficiently large \(m\) on this progression.
+Lemma~\ref{lem:counting} then yields \eqref{eq:upper-subseq}.
+\end{proof}
+
+
+\section{Lower bounds}
+
+We prove the lower bound by contradiction.  Suppose that, for some
+fixed \(\varepsilon_0>0\), there is a sequence of graphs \(G\) with
+\(m=e(G)\to\infty\) and \(\lambda(G)>\rho:=\lambda(S_{t,m})\),
+whose normalized counts stay a fixed positive amount below the claimed
+lower bound.  Then
+\[
+  \Cyc(C_{2t+1},G)=O(m^t)=o(m^{t+1/2}),
+\]
+while \eqref{eq:rho-quadratic} gives \(\rho\sim\sqrt m\), so
+\(\lambda(G)>\rho\) implies
+\(\lambda(G)\ge\sqrt{(1-o(1))m}\).  Thus the sequence satisfies
+both hypotheses of Lemma~\ref{lem:stab}.
+Passing to the subsequence supplied by that lemma, we obtain disjoint
+sets \(X,Z\subseteq V(G)\) with
+\(\dist(G,K_{X,Z})=o(m)\).  Passing to a further subsequence, we may assume
+that either both part sizes tend to infinity or the smaller part has fixed size.  In each case we show that the number of
+\((2t+1)\)-cycles exceeds the assumed upper bound, a contradiction.
+
+
+
+\begin{lemma}\label{lem:lower-unbounded}
+Let \(G\) be a graph in a sequence with \(m=e(G)\to\infty\),
+\(\lambda(G)>\rho\), and
+\(\Cyc(C_{2t+1},G)=O(m^t)\).  If both bipartition classes of the
+complete bipartite approximation \(K_{X,Z}\) tend to infinity, then
+\[
+  \Cyc(C_{2t+1},G)
+  \ge
+  \left(\frac{t-1}{2}-o(1)\right)m^t.
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(\lambda=\lambda(G)\) and \(-\mu\) for the smallest adjacency
+eigenvalue.  The adjacency matrices of \(G\) and \(K_{X,Z}\) differ by
+\(o(\sqrt m)\) in Frobenius norm.  Since \(|X||Z|=m+o(m)\), the
+eigenvalue perturbation bound gives \(\lambda,\mu=(1+o(1))\sqrt m\).
+From \eqref{eq:rho-quadratic} and \(\lambda>\rho\) we have
+\[
+  \lambda^2-m\ge(t-1-o(1))\sqrt m.
+\]
+Also \(\lambda^2+\mu^2\le 2m\), so
+\[
+  \lambda-\mu
+  \ge
+  \frac{2(\lambda^2-m)}{\lambda+\mu}
+  \ge
+  t-1-o(1).
+\]
+If \(\lambda_1=\lambda,\lambda_2,\dots,\lambda_n\) are the adjacency
+eigenvalues in decreasing order, then
+\[
+  \tr(A_G^{2t+1})
+  =
+  2\lambda^{2t-1}(\lambda^2-m)
+  +
+  \sum_{i=2}^{n}\lambda_i^2(\lambda^{2t-1}+\lambda_i^{2t-1}),
+\]
+by \(\sum_i\lambda_i^2=2m\).  All summands are nonnegative.  The \(-\mu\)
+summand is
+\[
+  \mu^2(\lambda-\mu)\sum_{j=0}^{2t-2}\lambda^{2t-2-j}\mu^j.
+\]
+Together with the first term it gives a lower bound
+\(((2t+1)(t-1)-o(1))m^t\) on the trace.  By Lemma~\ref{lem:walks},
+removing repeated-vertex walks and dividing by \(2(2t+1)\) gives
+\[
+  \Cyc(C_{2t+1},G)\ge\left(\frac{t-1}{2}-o(1)\right)m^t.
+\]
+\end{proof}
+
+
+The bound in Lemma~\ref{lem:lower-unbounded} exceeds the required lower
+bound asymptotically.  Indeed, \((t-2)!\le t^{t-2}\) gives
+\[
+  \Cminus\le\frac{t^2(t-1)!}{2(t+1)^t}<\frac{t-1}{2}.
+\]
+Thus the unbounded regime is excluded: the spectral moment bound already
+exceeds the assumed upper bound on the number of \((2t+1)\)-cycles.
+Hence a counterexample, if it exists, must fall into the remaining regime
+where one bipartition class is bounded.
+
+
+\begin{proposition}\label{prop:lower-bounded}
+Let \(G\) be a graph in a sequence with \(m=e(G)\to\infty\),
+\(\lambda(G)>\rho\), and
+\(\Cyc(C_{2t+1},G)=O(m^t)\).  Suppose that, in the complete bipartite
+approximation \(K_{X,Z}\), the smaller part \(X\) has fixed size \(k\).
+Then \(k\ge t+1\), and
+\begin{equation}
+  \frac{\Cyc(C_{2t+1},G)}{m^t}
+  \ge
+  \frac{s}{k}\prod_{j=2}^{t}\left(1-\frac{j}{k}\right)-o(1),
+  \label{eq:lower-bounded}\tag{4.1}
+\end{equation}
+where \(s=e(H[X])\) and \(H=G-Y\) with \(Y\) the set of vertices outside
+\(X\) whose neighborhood is exactly \(X\).  Consequently,
+\[
+  \Cyc(C_{2t+1},G)
+  \ge
+  \begin{cases}
+    (\Cminus-o(1))m^t, & t\ \text{odd},\\[1ex]
+    (\Ceven-o(1))m^t, & t\ \text{even}.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(Y\) consist of all vertices outside \(X\) whose neighborhood in
+\(G\) is exactly \(X\).  All but \(o(m)\) vertices of \(Z\) are in \(Y\),
+since each exception is incident with at least one edge of the symmetric
+difference.  Hence
+\[
+  k|Y|=(1-o(1))m,
+  \qquad
+  e(H)=o(m)
+  \quad\text{for }H=G-Y.
+\]
+Use \(s,a,\sigma^2,D\) from Lemma~\ref{lem:compare}.  In addition,
+\[
+  e(H)=O_k(1+D).
+\]
+We prove \(e(H)=O_k(1+D)\).  Since \(s=e(H[X])=O_k(1)\), it suffices
+to bound
+\[
+  \sum_{v\in V(H)\setminus X} d_X(v)+e(H-X).
+\]
+Split the vertices outside \(X\) according to \(d_X(v)\).  If
+\(0<d_X(v)<k\), then
+\[
+  d_X(v)\le d_X(v)(k-d_X(v)),
+\]
+so the total contribution of these vertices to \(\sum d_X(v)\) is at most
+\(D\).  If \(d_X(v)=k\), then \(v\notin Y\), because \(Y\) consists
+exactly of the vertices whose neighborhood is \(X\); hence \(v\) has a
+neighbor in \(H-X\).  Thus there are at most \(2e(H-X)\) such vertices,
+and their total contribution to \(\sum d_X(v)\) is at most
+\[
+  k\cdot 2e(H-X)\le 2D,
+\]
+since \(k\,e(H-X)\le D\).  Therefore
+\[
+  \sum_{v\notin X}d_X(v)\le 3D,
+  \qquad
+  e(H-X)\le D,
+\]
+and consequently
+\[
+  e(H)
+  =
+  s+\sum_{v\notin X}d_X(v)+e(H-X)
+  =
+  O_k(1+D).
+\]
+
+
+Apply \eqref{eq:compare-ineq} with \eqref{eq:rho-quadratic} to obtain
+\begin{equation}
+\begin{aligned}
+  0<
+  &(a-t+1)\rho+a(a-t+1)+\sigma^2-s+\binom{t}{2}+r-\frac{r^2}{t}\\
+  &-\frac{D}{k}+o(1+D).
+\end{aligned}
+  \label{eq:lower-defect}\tag{4.2}
+\end{equation}
+If \(a<t-1\), then, since \(a=2s/k\) takes only finitely many values
+(depending on \(k\)), there is \(\delta=\delta(k,t)>0\) with
+\[
+  t-1-a\ge\delta.
+\]
+Hence
+\[
+  (a-t+1)\rho=-(t-1-a)\rho\le-\delta\rho\to-\infty.
+\]
+All other terms in \eqref{eq:lower-defect} are bounded above. The terms depending only on
+\(k,t\) are \(O_{k,t}(1)\), and
+\[
+  -\frac{D}{k}+o(1+D)\le O(1)
+\]
+because \(o(1+D)\) is eventually at most \(D/(2k)+O(1)\).  Thus the
+right-hand side of \eqref{eq:lower-defect} is at most \(-\delta\rho+O(1)\), which is
+negative for large \(m\), contradiction.
+Therefore \(a\ge t-1\).  Since \(a\le k-1\), we have \(k\ge t\).  If \(a=t-1\), \eqref{eq:lower-defect} gives \(D=O(1)\).
+
+The case \(k=t\) would force \(H[X]=K_t\).  In this case let \(d_i\) be
+the numbers of neighbors in \(X\) of all vertices outside \(X\),
+including those in \(Y\).  Then
+\[
+  \sum_{i\in V(G) \setminus X} d_i\le m-\binom{t}{2},
+  \qquad
+  \frac{D}{t}
+  =
+  m-\binom{t}{2}-\frac1t\sum_{i \in V(G) \setminus X} d_i^2.
+\]
+For a fixed integer total, the square sum of entries in
+\(\{0,\dots,t\}\) is maximized by filling entries to \(t\) and placing
+any remainder in a single entry.  Moving a unit from a smaller positive
+entry to a larger entry below \(t\) proves this assertion.  The maximum is
+strictly increasing in the total, allowing zero entries to be appended.
+It follows that
+\[
+  \frac{D}{t}\ge r-\frac{r^2}{t}.
+\]
+Equality requires that all edges outside \(K_t\) meet \(X\) and that the
+neighbor counts be packed as just described.  The graph is then
+\(S_{t,m}\) with possible isolated vertices, contrary to
+\(\lambda(G)>\rho\).  Thus the difference is at least \(1/t\),
+since both quantities are integer multiples of \(1/t\).  With
+\(a=t-1\), \(\sigma^2=0\), \(s=\binom{t}{2}\) and \(D=O(1)\), this
+contradicts \eqref{eq:lower-defect}.  Thus \(k\ge t+1\).
+
+The edges of \(H[X]\) and the complete adjacency between \(X\) and \(Y\)
+supply at least \(s(k-2)_{t-1}(|Y|)_t\) cycles by the counting argument
+for Lemma~\ref{lem:counting}.  As \(|Y|\sim m/k\), this gives \eqref{eq:lower-bounded}.
+The product is increasing in \(k\) and \(s/k\ge(t-1)/2\).  For odd \(t\),
+evaluating at \(k=t+1\) gives the lower bound
+\(\Cminus-o(1)\).
+
+For even \(t\), if \(k=t+1\) then \(k(t-1)\) is odd, so
+\(2s\ge k(t-1)+1=t^2\).  This gives \(\Ceven-o(1)\) in \eqref{eq:lower-bounded}.  If
+\(k\ge t+2\), the ratio of the products in \eqref{eq:lower-bounded} at \(t+2\) and \(t+1\)
+is
+\[
+  t\left(1-\frac{1}{t+2}\right)^{t-1}
+  \ge
+  \frac{3t}{t+2}
+  >
+  \frac{t^2}{t^2-1},
+\]
+where the first inequality is Bernoulli's inequality and the last
+follows from \(2t^2-2t-3>0\).  This offsets the factor \((t^2-1)/t^2\)
+between \((t-1)/2\) and \(t^2/[2(t+1)]\).  Thus \eqref{eq:lower-bounded} again gives at
+least the required bound minus \(o(1)\).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{proof}[Proof ]
+We first record two consequences of the preceding sections.  On the one
+hand, \eqref{eq:upper-general} gives the global upper bound
+\begin{equation}
+  F_t(m)\le \Cplus+O_t(m^{-1})
+  \quad (t\ \text{odd}),
+  \qquad
+  F_t(m)\le \Ceven+O_t(m^{-1})
+  \quad (t\ \text{even}).
+  \label{eq:global-upper}\tag{5.1}
+\end{equation}
+On the other hand, the two regimes of Section~4 give the global lower
+bound
+\begin{equation}
+  F_t(m)\ge \Cminus-o(1)
+  \quad (t\ \text{odd}),
+  \qquad
+  F_t(m)\ge \Ceven-o(1)
+  \quad (t\ \text{even}).
+  \label{eq:global-lower}\tag{5.2}
+\end{equation}
+Indeed, the unbounded regime produces a bound larger than \(\Cminus\),
+while the bounded regime produces \eqref{eq:lower-bounded}, which is at least
+\(\Cminus-o(1)\) for odd \(t\) and at least \(\Ceven-o(1)\) for even \(t\).
+
+We now distinguish the two parities of \(t\).
+
+\medskip
+\noindent\textbf{The case where \(t\) is even.}
+Combining \eqref{eq:global-upper} and \eqref{eq:global-lower} yields
+\[
+  \Ceven-o(1)\le F_t(m)\le \Ceven+O_t(m^{-1}).
+\]
+Hence
+\[
+  \lim_{m\to\infty}F_t(m)=\Ceven.
+\]
+
+\medskip
+\noindent\textbf{The case where \(t\) is odd.}
+From \eqref{eq:global-lower} we obtain
+\[
+  \liminf_{m\to\infty}F_t(m)\ge \Cminus,
+\]
+and from \eqref{eq:global-upper} we obtain
+\[
+  \limsup_{m\to\infty}F_t(m)\le \Cplus.
+\]
+It remains to show that both inequalities are sharp.
+
+For the \(\liminf\), the construction of Section~3.2 provides a sequence
+\(m_j'\to\infty\) on the arithmetic progression
+\[
+  m\equiv s\pmod{t+1},
+  \qquad
+  m-\binom{t}{2}\equiv \frac{t-1}{2}\pmod t,
+\]
+where \(s=(t^2-1)/2\).  On this sequence the constructed graph
+\(G=J\vee I_q\) satisfies \(\lambda(G)>\lambda(S_{t,m})\) and, by
+\eqref{eq:counting},
+\[
+  F_t(m_j')\le \Cminus+o(1).
+\]
+Therefore
+\[
+  \liminf_{m\to\infty}F_t(m)\le \Cminus.
+\]
+Together with the global lower bound, this gives
+\[
+  \liminf_{m\to\infty}F_t(m)=\Cminus.
+\]
+
+For the \(\limsup\), restrict to the arithmetic progression
+\[
+  m\equiv\binom{t}{2}\pmod t.
+\]
+On this progression the remainder \(r\) in the decomposition
+\(m=\binom{t}{2}+tq+r\) is zero, and the exact quadratic equation
+following \eqref{eq:rho-quadratic} gives
+\[
+  \lambda(S_{t,m})
+  =
+  \frac{t-1+\sqrt{4m-t^2+1}}{2}.
+\]
+Thus every graph in the definition of \(F_t(m)\) on this progression
+satisfies \(\lambda(G)>g_t(m)\). By \cite[Theorem~1.1]{LiuLouSun}, for every
+\(\varepsilon>0\) and all sufficiently large such \(m\), each of these graphs satisfies
+\[
+  \frac{\Cyc(C_{2t+1},G)}{m^t}\ge
+  \frac{\lceil t^2/2\rceil(t-1)!}{(t+1)^t}-\varepsilon
+  =\Cplus-\varepsilon.
+\]
+Taking the minimum over \(G\) gives, along this progression,
+\[
+  F_t(m)\ge \Cplus-o(1).
+\]
+Since the progression contains arbitrarily large \(m\), it follows that
+\[
+  \limsup_{m\to\infty}F_t(m)\ge \Cplus.
+\]
+Together with the global upper bound, this gives
+\[
+  \limsup_{m\to\infty}F_t(m)=\Cplus.
+\]
+
+Combining the two parities completes the proof of
+Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{remark}
+The parity dichotomy has a simple interpretation.  When \(k=t+1\),
+the bound \(a\ge t-1\) in the proof of Proposition~\ref{prop:lower-bounded}
+gives \(2s\ge t^2-1\). For even \(t\), integrality gives \(2s\ge t^2\).  For odd \(t\), the
+critical core can have either \((t^2-1)/2\) or \((t^2+1)/2\) edges,
+depending on the arithmetic of \(m\).  The \(\Cminus\)-construction uses
+the smaller core and is spectrally admissible on the progressions in Proposition~prop:upper-subseq, while the \(\Cplus\)-construction uses the larger core and is
+admissible for all large \(m\).  For even \(t\), the two core edge counts agree
+and the limit exists.
+\end{remark}
+
+\subsection*{Acknowledgements}
+{\emergencystretch=2em
+This work is partly supported by the National Natural Science Foundation of China (No.12371354, W2521102), the Montenegrin-Chinese Science and Technology Cooperation Project (No.4-3)  and  the Science and Technology Commission of Shanghai Municipality (No.25LN3200600)\par}
+
+
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+
+
+
+\end{document}
